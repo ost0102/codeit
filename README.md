@@ -12,27 +12,12 @@ CodeIt은 **Next.js 14**, **React 18**, **TypeScript**를 기반으로 한 모�
 - **TypeScript** - 타입 안정성을 통한 개발 생산성 향상
 - **App Router** - Next.js 최신 라우팅 시스템 사용
 
-## 🚀 시작하기
 
 ### 필수 요구사항
 
 - **Node.js** 16.x 이상
 - **npm** 또는 **yarn**
 
-### 설치 및 실행
-
-```bash
-# 1. 프로젝트 디렉토리로 이동
-cd codeit
-
-# 2. 의존성 설치
-npm install
-
-# 3. 개발 서버 실행
-npm run dev
-```
-
-브라우저에서 [http://localhost:3000](http://localhost:3000)으로 접속하여 애플리케이션을 확인할 수 있습니다.
 
 ## 📁 폴더 구조
 
@@ -69,7 +54,6 @@ codeit/
 ## 🛠️ 주요 기술 스택
 
 | 기술 | 버전 | 설명 |
-|------|------|------|
 | **Next.js** | 14.2.5 | React 프레임워크 |
 | **React** | 18.3.1 | UI 라이브러리 |
 | **TypeScript** | 5.6.3 | 타입 안정성 |
@@ -79,37 +63,30 @@ codeit/
 ## 📦 사용 가능한 스크립트
 
 ### 개발 모드
-```bash
+
 npm run dev
-```
+
 - 개발 서버를 실행하고 코드 변경사항을 실시간으로 반영합니다.
 - Hot Module Replacement(HMR)가 활성화되어 있습니다.
 
 ### 프로덕션 빌드
-```bash
 npm run build
-```
 - 프로덕션용 최적화된 빌드를 생성합니다.
 - `.next` 폴더에 빌드 결과물이 저장됩니다.
 
 ### 프로덕션 서버 실행
-```bash
 npm start
-```
 - 빌드된 프로덕션 애플리케이션을 실행합니다.
 - `npm run build`를 먼저 실행해야 합니다.
 
 ### 린트 검사
-```bash
 npm run lint
-```
 - ESLint를 사용하여 코드 품질을 검사합니다.
 - 코딩 컨벤션 위반을 감지합니다.
 
 ## 🎯 주요 페이지 및 라우트
 
 | 라우트 | 설명 |
-|--------|------|
 | `/` | 홈페이지 |
 | `/items` | 아이템 목록 페이지 |
 | `/items/[itemId]` | 아이템 상세 페이지 |
@@ -136,53 +113,3 @@ npm run lint
 
 ### Next.js 설정
 - `next.config.mjs`에서 Next.js 관련 설정을 변경할 수 있습니다.
-
-## 📝 배포 가이드
-
-### Vercel 배포 (권장)
-```bash
-# Vercel CLI 설치
-npm i -g vercel
-
-# 배포
-vercel
-```
-
-### 기타 배포 방법
-- Docker를 사용한 컨테이너 배포
-- Traditional Node.js 호스팅
-- AWS, Google Cloud, Azure 등의 클라우드 서비스
-
-## 🤝 기여하기
-
-이 프로젝트에 기여하고 싶다면 다음을 따라주세요:
-
-1. 저장소를 Fork합니다
-2. 기능 브랜치를 생성합니다 (`git checkout -b feature/AmazingFeature`)
-3. 변경사항을 커밋합니다 (`git commit -m 'Add some AmazingFeature'`)
-4. 브랜치에 Push합니다 (`git push origin feature/AmazingFeature`)
-5. Pull Request를 생성합니다
-
-## 📄 라이선스
-
-이 프로젝트는 MIT 라이선스 하에 배포됩니다.
-
-## 👨‍💻 개발자
-
-- **Username**: ost0102
-- **Email**: tmdxor0102@naver.com
-
-## ❓ 자주 묻는 질문 (FAQ)
-
-**Q: Next.js App Router란 무엇인가요?**
-- A: Next.js 13+의 새로운 라우팅 시스템으로, `app` 디렉토리 기반의 파일 시스템 라우팅을 제공합니다.
-
-**Q: TypeScript를 꼭 사용해야 하나요?**
-- A: 아니요, JavaScript를 사용할 수 있습니다. 하지만 타입 안정성을 위해 TypeScript 사용을 권장합니다.
-
-**Q: 데이터베이스 연결은 어떻게 하나요?**
-- A: 프로젝트에 맞는 ORM (Prisma, Drizzle) 또는 API 클라이언트를 설치하여 사용할 수 있습니다.
-
-## 📞 지원
-
-문제가 발생하거나 질문이 있으면 GitHub Issues를 통해 문의해주세요.
