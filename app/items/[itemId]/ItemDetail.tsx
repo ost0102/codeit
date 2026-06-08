@@ -96,15 +96,20 @@ export default function ItemDetail({ itemId }: { itemId: string }) {
 
   const saveDetail = () => {
     try {
+      const newTitle = title.trim() || todoText;
+      const storageKey = newTitle !== todoText ? `codeit_item_detail_${newTitle}` : detailStorageKey;
       localStorage.setItem(
-        detailStorageKey,
+        storageKey,
         JSON.stringify({
           photo,
           memo,
-          title,
+          title: newTitle,
           isDone,
         })
       );
+      if (storageKey !== detailStorageKey) {
+        localStorage.removeItem(detailStorageKey);
+      }
     } catch (e) {
       // 저장 실패 시 무시
     }
@@ -112,30 +117,34 @@ export default function ItemDetail({ itemId }: { itemId: string }) {
 
   // 저장 후 홈으로 이동
   const handleSaveAndReturn = () => {
+    const newTitle = title.trim() || todoText;
     saveDetail();
-    
-    // 완료 상태이면 todos에서 제거하고 done에 추가
-    if (isDone) {
-      try {
-        const rawTodos = localStorage.getItem('codeit_todos');
-        const todos = rawTodos ? JSON.parse(rawTodos) : [];
-        const rawDone = localStorage.getItem('codeit_done');
-        const done = rawDone ? JSON.parse(rawDone) : [];
-        
-        // todos에서 항목 제거
+
+    try {
+      const rawTodos = localStorage.getItem('codeit_todos');
+      const todos = rawTodos ? JSON.parse(rawTodos) : [];
+      const rawDone = localStorage.getItem('codeit_done');
+      const done = rawDone ? JSON.parse(rawDone) : [];
+
+      if (isDone) {
         const updatedTodos = todos.filter((item: string) => item !== todoText);
+        const updatedDone = [newTitle, ...done.filter((item: string) => item !== todoText)].filter(
+          (item: string, index: number, self: string[]) => self.indexOf(item) === index
+        );
+
         localStorage.setItem('codeit_todos', JSON.stringify(updatedTodos));
-        
-        // done에 항목 추가
-        if (!done.includes(todoText)) {
-          done.unshift(todoText);
-          localStorage.setItem('codeit_done', JSON.stringify(done));
-        }
-      } catch (e) {
-        // 동기화 실패 시 무시
+        localStorage.setItem('codeit_done', JSON.stringify(updatedDone));
+      } else {
+        const updatedTodos = todos.map((item: string) => (item === todoText ? newTitle : item));
+        const updatedDone = done.map((item: string) => (item === todoText ? newTitle : item));
+
+        localStorage.setItem('codeit_todos', JSON.stringify(updatedTodos));
+        localStorage.setItem('codeit_done', JSON.stringify(updatedDone));
       }
+    } catch (e) {
+      // 동기화 실패 시 무시
     }
-    
+
     router.push('/');
   };
 
